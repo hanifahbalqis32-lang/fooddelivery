@@ -60,7 +60,24 @@ class AddFoodActivity : AppCompatActivity() {
     }
 
     private fun saveFood(name: String, price: String, description: String) {
-        val imageUrl = if (isEditMode) currentImageUrl else "https://picsum.photos/seed/food${System.currentTimeMillis()}/800/500"
+        val imageUrl = if (isEditMode) {
+            currentImageUrl
+        } else {
+            // Simple keyword-based image matching for new entries
+            val lowerName = name.lowercase()
+            when {
+                lowerName.contains("burger") -> "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+                lowerName.contains("pizza") -> "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800"
+                lowerName.contains("sushi") -> "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800"
+                lowerName.contains("pasta") || lowerName.contains("mie") -> "https://images.unsplash.com/photo-1612450866927-975bad471018?w=800"
+                lowerName.contains("steak") || lowerName.contains("daging") -> "https://images.unsplash.com/photo-1546241072-48010ad28c2c?w=800"
+                lowerName.contains("ramen") -> "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800"
+                lowerName.contains("nasi") -> "https://images.unsplash.com/photo-1603073163308-9654c3fb70b5?w=800"
+                lowerName.contains("tacos") -> "https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=800"
+                lowerName.contains("salad") -> "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800"
+                else -> "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" // Default healthy food
+            }
+        }
         
         val food = FoodModel(
             id = if (isEditMode) foodId else 0,

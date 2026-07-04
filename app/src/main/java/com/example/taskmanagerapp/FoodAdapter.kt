@@ -10,18 +10,14 @@ import com.example.taskmanagerapp.databinding.ItemFoodBinding
 
 class FoodAdapter(
     private val onItemClick: (FoodModel) -> Unit,
-    private val onFavoriteClick: (FoodModel) -> Unit,
-    private val onDeleteClick: (FoodModel) -> Unit
+    private val onQuantityChange: (FoodModel, Int) -> Unit
 ) : ListAdapter<FoodModel, FoodAdapter.FoodViewHolder>(FoodDiffCallback()) {
 
     inner class FoodViewHolder(private val binding: ItemFoodBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(food: FoodModel) {
             binding.foodName.text = food.name
             binding.foodPrice.text = food.price
-            binding.foodDescription.text = food.description
-            
-            val favIcon = if (food.isFavorite) android.R.drawable.btn_star_big_on else android.R.drawable.btn_star_big_off
-            binding.favoriteButton.setImageResource(favIcon)
+            binding.tvQuantity.text = food.quantity.toString()
 
             Glide.with(binding.root)
                 .load(food.imageUrl)
@@ -30,12 +26,14 @@ class FoodAdapter(
             
             binding.root.setOnClickListener { onItemClick(food) }
             
-            binding.favoriteButton.setOnClickListener {
-                onFavoriteClick(food)
+            binding.btnPlus.setOnClickListener {
+                onQuantityChange(food, food.quantity + 1)
             }
 
-            binding.deleteButton.setOnClickListener {
-                onDeleteClick(food)
+            binding.btnMinus.setOnClickListener {
+                if (food.quantity > 0) {
+                    onQuantityChange(food, food.quantity - 1)
+                }
             }
         }
     }
@@ -51,6 +49,7 @@ class FoodAdapter(
 
     class FoodDiffCallback : DiffUtil.ItemCallback<FoodModel>() {
         override fun areItemsTheSame(oldItem: FoodModel, newItem: FoodModel): Boolean = oldItem.id == newItem.id
-        override fun areContentsTheSame(oldItem: FoodModel, newItem: FoodModel): Boolean = oldItem == newItem
+        override fun areContentsTheSame(oldItem: FoodModel, newItem: FoodModel): Boolean = 
+            oldItem.id == newItem.id && oldItem.quantity == newItem.quantity && oldItem.name == newItem.name
     }
 }

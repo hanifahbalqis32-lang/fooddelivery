@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -27,7 +26,7 @@
             android:text="GoPay"
             android:padding="12dp"
             android:checked="true"
-            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawableStart="@android:drawable/ic_menu_agenda"
             android:drawablePadding="12dp" />
 
         <RadioButton
@@ -36,7 +35,7 @@
             android:layout_height="wrap_content"
             android:text="OVO"
             android:padding="12dp"
-            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawableStart="@android:drawable/ic_menu_agenda"
             android:drawablePadding="12dp" />
 
         <RadioButton
@@ -45,7 +44,7 @@
             android:layout_height="wrap_content"
             android:text="DANA"
             android:padding="12dp"
-            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawableStart="@android:drawable/ic_menu_agenda"
             android:drawablePadding="12dp" />
 
         <RadioButton
@@ -54,7 +53,7 @@
             android:layout_height="wrap_content"
             android:text="ShopeePay"
             android:padding="12dp"
-            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawableStart="@android:drawable/ic_menu_agenda"
             android:drawablePadding="12dp" />
 
         <RadioButton

@@ -11,5 +11,7 @@ data class FoodModel(
     val description: String,
     val price: String,
     val imageUrl: String,
-    var isFavorite: Boolean = false
+    val category: String = "All",
+    var isFavorite: Boolean = false,
+    var quantity: Int = 0
 )

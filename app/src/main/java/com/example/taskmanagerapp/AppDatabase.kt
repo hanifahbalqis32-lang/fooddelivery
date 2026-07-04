@@ -5,9 +5,9 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [TaskModel::class], version = 1, exportSchema = false)
+@Database(entities = [FoodModel::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun taskDao(): TaskDao
+    abstract fun foodDao(): FoodDao
 
     companion object {
         @Volatile
@@ -18,8 +18,10 @@ abstract class AppDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "task_database"
-                ).build()
+                    "food_database"
+                )
+                .fallbackToDestructiveMigration() // Allows Room to recreate tables if schema changes
+                .build()
                 INSTANCE = instance
                 instance
             }
