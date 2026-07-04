@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Payment Method"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
+        android:textColor="@android:color/black" />
+
+    <RadioGroup
+        android:id="@+id/rgPaymentMethods"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/rbGoPay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GoPay"
+            android:padding="12dp"
+            android:checked="true"
+            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawablePadding="12dp" />
+
+        <RadioButton
+            android:id="@+id/rbOVO"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="OVO"
+            android:padding="12dp"
+            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawablePadding="12dp" />
+
+        <RadioButton
+            android:id="@+id/rbDana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DANA"
+            android:padding="12dp"
+            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawablePadding="12dp" />
+
+        <RadioButton
+            android:id="@+id/rbShopeePay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ShopeePay"
+            android:padding="12dp"
+            android:drawableStart="@android:drawable/ic_menu_wallet"
+            android:drawablePadding="12dp" />
+
+        <RadioButton
+            android:id="@+id/rbTransfer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bank Transfer"
+            android:padding="12dp"
+            android:drawableStart="@android:drawable/ic_dialog_info"
+            android:drawablePadding="12dp" />
+
+        <RadioButton
+            android:id="@+id/rbCOD"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cash on Delivery (COD)"
+            android:padding="12dp"
+            android:drawableStart="@android:drawable/ic_menu_myplaces"
+            android:drawablePadding="12dp" />
+    </RadioGroup>
+</LinearLayout>
